@@ -1,0 +1,37 @@
+# Cooltex Cambodia
+
+> Official distributor of Cooltex window films in Cambodia. Nano-ceramic window film for cars, homes and offices, and Cooltex TX301 sound deadening material. Cooltex® is a registered trademark of Daniel Emrick International Pte. Ltd. (Singapore registration No. 40201919690S).
+
+## Window film range (Cooltex 2026 product list)
+
+Durability is the expected film life, not a warranty. Window film is supplied in 1.52 m × 30 m rolls. Prices are quoted on request.
+
+| Series | UV rejection | IR rejection | Durability | Notes |
+| --- | --- | --- | --- | --- |
+| RX | 99% | 46–75% | 3 years | |
+| RT | 99% | 10–20% | 3 years | RT05 (IR 65%), RT50 (IR 20%) |
+| NanoX | 99% | 50–75% | 3 years | |
+| M Series | 99% | 90% | 3 years | |
+| MC Series | 99% | 95% | 3 years | |
+| CTX | 99% | 80–90% | 5 years | |
+| CTX 70 / 70BL | 99% | 91% | 5 years | Clear |
+| PM Series | 100% | 97% | 5 years | |
+| NC Series | 99% | 97% | 7 years | Titanium nitride ceramic |
+| XG 10 | 99% | 90% | 3–5 years | Green reflective |
+| XR 10 | 99% | 80% | 3–5 years | Silver reflective |
+| CT GOLD | 99% | 90% | 3–5 years | Gold reflective |
+| IS Series | 99% | 65–97% | 1–3 years | Colour reflective |
+
+## TX301 sound deadening
+
+2 mm pads, 460 × 800 mm sheets, 10 per box (3.68 m²), 3.48 kg/m², peel strength ≥ 10 N/cm, shelf life 4 years. For vehicle floor pans, door panels and side panels. Applied with the TX301A roller.
+
+## Pages
+
+- [Car window tint](https://www.cooltexfilms.com/en/automotive)
+- [Window film for homes and offices](https://www.cooltexfilms.com/en/architectural)
+- [Compare films](https://www.cooltexfilms.com/en/films)
+- [TX301 sound deadening](https://www.cooltexfilms.com/en/sound-deadening)
+- [Become a dealer](https://www.cooltexfilms.com/en/dealers)
+- [FAQ](https://www.cooltexfilms.com/en/faq)
+- Khmer versions: replace /en/ with /km/

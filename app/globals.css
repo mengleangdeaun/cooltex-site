@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* Colour roles (light theme, from the Cooltex logo and the prototype). Use these classes, never raw hex. */
+@theme {
+  --color-surface: #ffffff;
+  --color-raised: #f3f8fa; /* alternate sections, cards */
+  --color-line: #cbdde6;
+  --color-fg: #0b2331; /* deep navy ink */
+  --color-muted: #425867; /* 7.4:1 on white */
+  --color-accent: #00648d; /* small brand text & links: 6.4:1 on white, 6:1 on raised */
+  --color-navy: #081c28; /* dark bands (hero, dealer banner, footer) */
+  --color-ice: #9fe3ff; /* button fill + text on navy only: 1.4:1 on white, never on light surfaces */
+}
+
+/* Khmer faces self-hosted at stable URLs (public/fonts, OFL) so the layout can preload them on /km only.
+   Bump the -v1 suffix if a file changes. */
+@font-face {
+  font-family: "CT Kantumruy Khmer";
+  src: url("/fonts/kantumruy-pro-khmer-v1.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "CT Noto Khmer";
+  src: url("/fonts/noto-sans-khmer-v1.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+/* Khmer faces first (they only hold Khmer glyphs), then the next/font Inter face for Latin. */
+@theme inline {
+  --font-display: "CT Noto Khmer", var(--font-inter), "Segoe UI", sans-serif;
+  --font-body: "CT Kantumruy Khmer", var(--font-inter), "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* sticky header */
+  }
+  body {
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 0.22em;
+  }
+  a:hover {
+    color: var(--color-fg);
+  }
+  .on-dark a:not(.btn, .btn-ghost) {
+    color: var(--color-ice);
+  }
+  .on-dark a:not(.btn, .btn-ghost):hover {
+    color: #fff;
+  }
+  /* Skip layout/paint of off-screen sections until scrolled near. */
+  main > section:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+  :focus-visible {
+    outline: 3px solid #0087bd;
+    outline-offset: 3px;
+  }
+  /* Khmer stacks subscript consonants: tight leading clips them, letter-spacing splits clusters. */
+  :lang(km) {
+    letter-spacing: 0 !important;
+  }
+  :lang(km) :is(h1, h2, h3, strong, .h1, .h2) {
+    line-height: 1.45 !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Dark navy band: hero, dealer banner, footer. */
+@utility on-dark {
+  background: var(--color-navy);
+  color: #fff;
+  --color-muted: #c9dbe4; /* 12:1 on navy */
+  --color-line: #1d3a4b;
+  --color-accent: var(--color-ice);
+}
+
+@utility wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 18px;
+  @media (width >= 48rem) {
+    padding-inline: 32px;
+  }
+}
+
+@utility section-y {
+  padding-block: 64px;
+  @media (width >= 48rem) {
+    padding-block: 96px;
+  }
+}
+
+@utility eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@utility h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+@utility h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@utility lead {
+  margin: 0;
+  max-width: 640px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* Primary button: navy on light surfaces, ice on dark bands. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: 8px;
+  background: var(--color-fg);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  &:hover {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .on-dark & {
+    background: var(--color-ice);
+    color: var(--color-navy);
+  }
+  .on-dark &:hover {
+    background: #c8f0ff;
+    color: var(--color-navy);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: 8px;
+  border: 1px solid #8fb0c0;
+  color: var(--color-fg);
+  font-weight: 700;
+  text-decoration: none;
+  &:hover {
+    background: var(--color-raised);
+    color: var(--color-fg);
+  }
+  .on-dark & {
+    border-color: #4d7184;
+    color: #fff;
+  }
+  .on-dark &:hover {
+    background: #163447;
+    color: #fff;
+  }
+}
+
+@utility card {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
